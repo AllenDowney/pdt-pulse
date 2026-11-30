@@ -232,6 +232,27 @@ def build_repwgt(release, wave, source, book, cfg, puf_names):
     return out
 
 
+def corrected_copies(release, records):
+    """The records with metadata/corrections.jsonl applied (for comparing releases): a release is compared as
+    corrected, so a publisher's error isn't reported as a change between releases."""
+    import copy
+    path = META / "corrections.jsonl"
+    fixes = [json.loads(l) for l in path.read_text().splitlines() if l.strip()] if path.exists() else []
+    out = []
+    for r in records:
+        r = copy.deepcopy(r)
+        for c in fixes:
+            t = c["target"]
+            if t.get("name") == r["name"] and release in t.get("releases", [release]) and t.get("table", "puf") == r["table"]:
+                *parents, last = t["field"].strip("/").split("/")
+                node = r
+                for k in parents:
+                    node = node[int(k)] if isinstance(node, list) else node[k]
+                node[last] = c["corrected"]
+        out.append(r)
+    return out
+
+
 def links_between(old, new, recs_old, recs_new, cfg, sources):
     rule, version = RULES["links"]
     by_new = {r["name"]: r for r in recs_new}
@@ -281,7 +302,13 @@ def links_between(old, new, recs_old, recs_new, cfg, sources):
                               "crosswalk, so the rule links the variables with the same name in consecutive files and "
                               "compares their dictionary entries (question, codes and their labels, range, label); "
                               "every difference found is listed as a change."}
-        out.append({**link, "relations": relations, "origin": origin})
+        notes = []
+        if r["name"] == "TBIRTH_YEAR" and ra.get("min") != rb.get("min") and rb.get("bottom_coded"):
+            notes.append(f"The earliest birth year, which stands for that year or earlier, moved from {ra.get('min')} to "
+                         f"{rb.get('min')}: releases pooled together mix different bottom codes.")
+        if doc and doc.get("note"):
+            notes.append(doc["note"])
+        out.append({**link, "relations": relations, "origin": origin, **({"note": " ".join(notes)} if notes else {})})
     return out, report
 
 
@@ -311,8 +338,9 @@ def main():
         missing = [n for n in cfg["puf"] if n not in book]
         report.append(f"- {release}: {len(puf)} puf records; not in this cycle: {', '.join(missing) or 'none'}")
         built.append((release, puf))
+    corrected = {release: corrected_copies(release, puf) for release, puf in built}
     for (old, a), (new, b) in zip(built, built[1:]):
-        more, lines = links_between(old, new, a, b, cfg, sources)
+        more, lines = links_between(old, new, corrected[old], corrected[new], cfg, sources)
         links += more
         report += lines
         rule, version = RULES["links"]

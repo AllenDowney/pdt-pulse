@@ -13,18 +13,24 @@ publisher:
   short_name: Census
   url: https://www.census.gov/
 url: https://www.census.gov/programs-surveys/household-pulse-survey.html
-description: The Household Pulse Survey was the Census Bureau's online survey of US adults on how the COVID-19
-  pandemic, and later events, affected their households. Weeks 1 to 12 (April to July 2020) were collected weekly;
-  from week 13 (August 2020) each collection period lasted two weeks but kept the name week, and from Phase 3.3
-  the survey collected for two weeks and then paused for two, through week 63 in 2023. In 2024 it ran in nine
-  two-week cycles. The questionnaire was revised at the start of each phase. Each week or cycle is a separate sample
-  with its own public use file and data dictionary, and each is a release here.
+description: 'The Household Pulse Survey was the Census Bureau''s online survey of US adults on how the
+  COVID-19 pandemic, and later events, affected their households. Weeks 1 to 12 (April to July 2020) were
+  collected weekly; from week 13 (August 2020) each collection period lasted two weeks but kept the name week,
+  and from Phase 3.3 the survey collected for two weeks and then paused for two, through week 63 in 2023. In
+  2024 it ran in nine two-week cycles. The questionnaire was revised at the start of each phase. Each week or
+  cycle has its own public use file and data dictionary, and each is a release here. In Phase 1 some
+  respondents answered in more than one week under the same SCRAM (238,296 repeats across weeks 2 to 12, in
+  the data); from week 13 on, no SCRAM repeats. Census calls the survey "an experimental data product"; its
+  weighted response rates in 2024 were 4.7 to 6.8 percent, and some answers "may have been edited or imputed
+  to fill in missing values" (Source and Accuracy Statement, Phase 4.2 cycle 9).'
 terms:
   url: https://www.census.gov/about/policies/open-gov.html
-  summary: 'Census states no terms of use on the Household Pulse Survey''s data pages. Its Open Government page
-    (https://www.census.gov/about/policies/open-gov.html) says: "The U.S. Census Bureau publishes its data as open
-    data, meaning it is freely available for use and re-use by the public." Its citation guidance (https://www.census.gov/about/policies/citation.html)
-    recommends citing the data.'
+  summary: 'Census states no terms of use on the Household Pulse Survey''s data pages. Its Open Government
+    page (https://www.census.gov/about/policies/open-gov.html) says: "The U.S. Census Bureau publishes its
+    data as open data, meaning it is freely available for use and re-use by the public." Its citation guidance
+    (https://www.census.gov/about/policies/citation.html) recommends citing the data. Its public-use
+    statement: data users "should cite the Census Bureau as the source of the original data only. Conclusions
+    drawn from any analysis of these data are the sole responsibility of the performing party."'
   data: ship
   documentation: ship
   metadata: ship
@@ -45,11 +51,13 @@ design:
     table: repwgt
     key: [SCRAM]
     method: sdr
-    note: 'The 80 person replicate weights PWEIGHT1-PWEIGHT80, in each release''s replicate-weight file, joined
-      on SCRAM. Census''s Source and Accuracy Statements: "The Census Bureau uses successive difference replication",
-      and the variance of an estimate is 4/80 times the sum over the 80 replicates of the squared difference between
-      the replicate estimate and the full-sample estimate. Census publishes replicate weights for HWEIGHT too; pdt-pulse
-      doesn''t include them.'
+    note: 'The 80 person replicate weights PWEIGHT1-PWEIGHT80, in each release''s replicate-weight file,
+      joined on SCRAM. Census''s Source and Accuracy Statements: "The Census Bureau uses successive difference
+      replication", and the variance of an estimate is 4/80 times the sum over the 80 replicates of the
+      squared difference between the replicate estimate and the full-sample estimate. Census publishes
+      replicate weights for HWEIGHT too; pdt-pulse doesn''t include them. To pool weeks, Census (Source and
+      Accuracy Statement, Phase 4.2 cycle 9): "one would divide the unit-level weights ... (for each of the 80
+      replicate weights) for each week by the number of weeks that are combined."'
   note: 'PWEIGHT is the person weight, for estimates about adults; HWEIGHT, from week 13, is the household weight.
     Census: "Starting in week 13, the microdata file also contains a household weight for creating estimates of
     household-level characteristics." There are no strata or PSUs in the files: standard errors come from the replicate
@@ -1507,5 +1515,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 scope: selected variables of every week's or cycle's public use file, with the 80 person replicate weights
-citation: U.S. Census Bureau, Household Pulse Survey, [week or cycle, e.g. Week 63 or Phase 4.2 Cycle 9] public
-  use file, https://www.census.gov/programs-surveys/household-pulse-survey/data/datasets.html, accessed on [date].
+citation: 'U.S. Census Bureau, "[file name, e.g. HPS_Phase4-2Cycle09_PUF_CSV.zip]," Household Pulse Survey,
+  [week or cycle, e.g. Phase 4.2 Cycle 09], https://www.census.gov/programs-surveys/household-pulse-survey/data/datasets.html, accessed on [date].'
+citation_note: 'Census''s citation guidance (https://www.census.gov/about/policies/citation.html) lists the
+  elements: author, table or file name, product name, vintage, URL and date accessed; this form follows it.'

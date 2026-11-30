@@ -13,11 +13,12 @@ publisher:
   short_name: Census
   url: https://www.census.gov/
 url: https://www.census.gov/programs-surveys/household-pulse-survey.html
-description: The Household Pulse Survey was the Census Bureau's online survey of US adults on how the COVID-19 pandemic,
-  and later events, affected their households. It ran weekly from April 2020, then every two weeks until September
-  2023 (weeks 1 to 63), and in nine two-week cycles in 2024, revising the questionnaire at the start of each phase.
-  Each week or cycle is a separate sample with its own public use file and data dictionary, and each is a release
-  here.
+description: The Household Pulse Survey was the Census Bureau's online survey of US adults on how the COVID-19
+  pandemic, and later events, affected their households. Weeks 1 to 12 (April to July 2020) were collected weekly;
+  from week 13 (August 2020) each collection period lasted two weeks but kept the name week, and from Phase 3.3
+  the survey collected for two weeks and then paused for two, through week 63 in 2023. In 2024 it ran in nine
+  two-week cycles. The questionnaire was revised at the start of each phase. Each week or cycle is a separate sample
+  with its own public use file and data dictionary, and each is a release here.
 terms:
   url: https://www.census.gov/about/policies/open-gov.html
   summary: 'Census states no terms of use on the Household Pulse Survey''s data pages. Its Open Government page
@@ -30,8 +31,6 @@ terms:
   llm_processing: allowed
   reviewed_by: Allen Downey
   reviewed_on: '2026-11-29'
-  notice: 'Source: U.S. Census Bureau, Household Pulse Survey public use files, 2020-2024. This product is not endorsed
-    or certified by the Census Bureau.'
   basis: The public use files and their documentation are works of the US government, which copyright doesn't protect
     (17 U.S.C. 105), and Census publishes its data as open data, "freely available for use and re-use by the public",
     so the data, the documentation and pdt-pulse's records of them may be shared, citing Census as the source.

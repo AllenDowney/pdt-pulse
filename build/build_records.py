@@ -151,14 +151,7 @@ def build_puf(release, wave, source, book, cfg, report, columns):
             rec["valid_range"] = {"min": int(m.group(1)), "max": int(m.group(2)),
                                   **({"note": e["notes"]} if e["notes"] and "code" in e["notes"].lower() else {})}
             fields["valid_range"] = {**pub, "note": f"The dictionary's Range, {e['range']}."}
-            if name == "TBIRTH_YEAR" and "topcoded" in (e["notes"] or "").lower():
-                # Census's note says "topcoded"; for a birth year the code is at the bottom: the earliest year
-                # stands for that year or earlier (in the data, about three times as many as the next year).
-                rec["valid_range"]["bottom_coded"] = True
-                fields["valid_range"]["note"] += (" Census's note says \"topcoded\": the earliest year stands for "
-                                                  "that year or earlier. In the data, the earliest year has about "
-                                                  "three times as many respondents as the next (checked in week01, week40 and cycle09, "
-                                                  "2026-11-29).")
+            # TBIRTH_YEAR: Census's note says "Topcoded"; count_answers checks the data for the bottom code.
         elif ranges and valid:
             rec["valid_range"] = {"min": min(valid), "max": max(valid)}
             fields["valid_range"] = {**pub, "note": f"The dictionary's Range, {e['range']} ({ranges[0][1]})."}
@@ -168,6 +161,9 @@ def build_puf(release, wave, source, book, cfg, report, columns):
         rec["variable_type"] = kind["variable_type"]
         fields["variable_type"] = {**hand, "note": f"Chosen when the variables were selected: "
                                                   f"{KIND_WORDS[facts['kind']]}."}
+        if (e["qnum"] or "").lower().startswith("recode of"):
+            rec["variable_type"] = "recode"
+            fields["variable_type"] = {**pub, "note": f"The dictionary's question number: \"{e['qnum']}\"."}
         if kind.get("measure"):
             rec["measure"] = kind["measure"]
             fields["measure"] = dict(fields["variable_type"])
@@ -196,8 +192,26 @@ def count_answers(release, records):
         missing = {v["code"] for v in r.get("values", []) if v["kind"] == "missing"}
         col = frame[r["name"]]
         num = pd.to_numeric(col, errors="coerce")
-        bad = col.isna() | num.isin([c for c in missing if not isinstance(c, str)])
+        text = col.astype(str).str.strip()
+        blank = col.isna() | text.isin(["", ".", "nan", "None"])
+        bad = blank | num.isin([c for c in missing if not isinstance(c, str)])
         r["availability"][0]["n"] = int((~bad).sum())
+        if not blank.any() and any(v["code"] == "." for v in r.get("values", [])):
+            # SAS's missing value is listed only where it occurs (week 55).
+            r["values"] = [v for v in r["values"] if v["code"] != "."]
+            if not r["values"]:
+                del r["values"]
+        vr = r.get("valid_range")
+        if r["name"] == "TBIRTH_YEAR" and vr and "topcoded" in (vr.get("note") or "").lower():
+            counts = num.value_counts()
+            lo = int(num.min())
+            first, second = int(counts.get(lo, 0)), int(counts.get(lo + 1, 0))
+            if second and first >= 2 * second:
+                vr["bottom_coded"] = True
+                r["provenance"]["fields"]["valid_range"]["note"] += (
+                    f" Census's note says \"topcoded\"; for a birth year the code is the earliest year, which stands "
+                    f"for that year or earlier. In this release's data, {first:,} respondents have {lo} and "
+                    f"{second:,} have {lo + 1}.")
     del frame
 
 
@@ -262,14 +276,12 @@ def links_between(old, new, recs_old, recs_new, cfg, sources):
             link["evidence"] = [{"citation": f"U.S. Census Bureau, {sources[doc['source']]['title']}, {doc['location']}",
                                  "url": sources[doc["source"]]["url"], "quote": doc["quote"]}]
         else:
-            origin = {"origin": "rule", "rule": rule, "rule_version": version, "source": s["provenance"]["record"]["source"]}
-        out.append({**link, "relations": relations, "origin": origin,
-                    "note": "Census keeps a variable's name from one week or cycle to the next but publishes no "
-                            "crosswalk, so the rule links the variables with the same name in consecutive files and "
-                            "compares their dictionary entries (question, codes and their labels, range, label); "
-                            "every difference found is listed as a change, and Census's user notes are quoted where "
-                            "they state one."
-                            + (" Changed: " + "; ".join(notes) + "." if notes else "")})
+            origin = {"origin": "rule", "rule": rule, "rule_version": version, "source": s["provenance"]["record"]["source"],
+                      "note": "Census keeps a variable's name from one week or cycle to the next but publishes no "
+                              "crosswalk, so the rule links the variables with the same name in consecutive files and "
+                              "compares their dictionary entries (question, codes and their labels, range, label); "
+                              "every difference found is listed as a change."}
+        out.append({**link, "relations": relations, "origin": origin})
     return out, report
 
 
@@ -277,7 +289,7 @@ def main():
     cfg = yaml.safe_load((ROOT / "build" / "slice.yaml").read_text())
     ds = yaml.safe_load((ROOT / "dataset.yaml").read_text())
     sources = {x["id"]: x for x in yaml.safe_load((ROOT / "sources.yaml").read_text())["sources"]}
-    report, groups, links, built = [], [], [], []
+    report, groups, links, built, repwgt_names = [], [], [], [], {}
     for r in ds["releases"]:
         release = r["id"]
         src = data_source(ROOT, release, "puf")
@@ -293,6 +305,7 @@ def main():
             report.append(f"- {release}: in the dictionary but not in the data: {', '.join(absent)}")
         count_answers(release, [x for x in puf if x["name"] in columns])
         rep = build_repwgt(release, wave, src["id"], book, cfg, {x["name"] for x in puf})
+        repwgt_names[release] = {x["name"] for x in rep}
         jsonl(META / "releases" / release / "puf" / "variables.jsonl", puf)
         jsonl(META / "releases" / release / "repwgt" / "variables.jsonl", rep)
         missing = [n for n in cfg["puf"] if n not in book]
@@ -302,6 +315,14 @@ def main():
         more, lines = links_between(old, new, a, b, cfg, sources)
         links += more
         report += lines
+        rule, version = RULES["links"]
+        for name in sorted({"SCRAM", "WEEK", "CYCLE"} & repwgt_names[old] & repwgt_names[new]):
+            links.append({"from": {"release": old, "table": "repwgt", "name": name},
+                          "to": {"release": new, "table": "repwgt", "name": name}, "relations": ["same_item"],
+                          "origin": {"origin": "rule", "rule": rule, "rule_version": version,
+                                     "source": data_source(ROOT, new, "puf")["id"],
+                                     "note": "The replicate-weight file's key, linked by the same name in consecutive "
+                                             "files; its documentation is the respondents file's dictionary entry."}})
     jsonl(META / "groups.jsonl", groups)
     jsonl(META / "links.jsonl", links)
     from collections import Counter

@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.6",
- "inputs_sha256": "73a59001f36a1581f56534ca538ad7b12556db932902aed07907ba0e5ef1112c",
- "generator_sha256": "2fcd048f45b3dea8a69792e087e403eaa4d25e6b00d13b71730d62c9c9357e63",
+ "pdt_version": "0.2.7",
+ "inputs_sha256": "f680f1f7dab61b67c4d2ad9bc920791de6d4aa6c7e9b0b71c1aaa30317ac9717",
+ "generator_sha256": "51ee29c7fe01cff38a99fa945fed4206710ce9fe23c8c5eed12521755b89fc5d",
  "dataset": "pulse",
  "max_tokens": 20000,
  "shards": [
@@ -171,13 +171,13 @@
      "path": "shards/table/puf.jsonl",
      "form": "jsonl",
      "variables": 24,
-     "tokens": 10140
+     "tokens": 9144
     },
     {
      "path": "shards/table/puf.txt",
      "form": "txt",
      "variables": 24,
-     "tokens": 2139
+     "tokens": 1988
     }
    ]
   },
@@ -341,19 +341,19 @@
    "n_in_scope": 144,
    "rule_versions": {},
    "notes": [],
-   "count": 144,
+   "count": 3,
    "files": [
     {
      "path": "shards/table/repwgt.jsonl",
      "form": "jsonl",
-     "variables": 144,
-     "tokens": 7498
+     "variables": 3,
+     "tokens": 1376
     },
     {
      "path": "shards/table/repwgt.txt",
      "form": "txt",
-     "variables": 144,
-     "tokens": 1875
+     "variables": 3,
+     "tokens": 337
     }
    ]
   }
@@ -362,8 +362,8 @@
  "across_releases": [
   {
    "path": "variables.txt",
-   "variables": 244,
-   "tokens": 7011
+   "variables": 91,
+   "tokens": 4676
   }
  ]
 }

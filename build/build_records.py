@@ -42,7 +42,25 @@ import hps  # noqa: E402
 META = ROOT / "metadata"
 DATASET = "pulse"
 RULES = {"strip": ("hps_strip_x000d", "0.1"), "missing": ("hps_missing_types", "0.1"),
-         "links": ("hps_same_name_same_dictionary", "0.2")}
+         "links": ("hps_same_name", "0.3"), "universe": ("hps_universe_plain", "0.1")}
+KIND_WORDS = {"id": "the respondent's identifier", "wave": "the week or cycle number",
+              "geo": "a geographic code Census assigned", "weight": "a survey weight",
+              "demographic": "an answer to a demographic question", "item": "an answer to a question"}
+
+
+def plain_universe(text):
+    """Rule hps_universe_plain: Census's universe text in plain words ("All persons born before 2003",
+    "TBIRTH_YEAR<=2006")."""
+    t = " ".join((text or "").split())
+    if t.lower() == "all persons":
+        return "Every respondent"
+    m = re.fullmatch(r"All person'?s born before (\d{4})", t, re.I)
+    if m:
+        return f"Respondents born before {m.group(1)}"
+    m = re.fullmatch(r"TBIRTH_YEAR\s*<=\s*(\d{4})", t)
+    if m:
+        return f"Respondents born in {m.group(1)} or earlier"
+    return None
 # Missing types by the dictionary's label (rule hps_missing_types).
 TYPES = {"question seen but category not selected": ["skipped"], "missing / did not report": ["no_answer"]}
 
@@ -95,6 +113,14 @@ def build_puf(release, wave, source, book, cfg, report, columns):
             fields["questions"] = {**pub, "note": strip_note()["note"]}
         if e["universe"]:
             rec["universe"] = e["universe"]
+            plain = plain_universe(e["universe"])
+            if plain:
+                rule, version = RULES["universe"]
+                rec["universe_plain"] = plain
+                fields["universe_plain"] = {"origin": "rule", "rule": rule, "rule_version": version, "source": source,
+                                            "note": "Census's universe in plain words: \"All persons\" is every "
+                                                    "respondent; \"born before\" and \"TBIRTH_YEAR<=\" give the "
+                                                    "birth years asked."}
         if e["notes"]:
             rec["notes"] = e["notes"]
         valid = hps.valid_codes(e["range"])
@@ -125,6 +151,14 @@ def build_puf(release, wave, source, book, cfg, report, columns):
             rec["valid_range"] = {"min": int(m.group(1)), "max": int(m.group(2)),
                                   **({"note": e["notes"]} if e["notes"] and "code" in e["notes"].lower() else {})}
             fields["valid_range"] = {**pub, "note": f"The dictionary's Range, {e['range']}."}
+            if name == "TBIRTH_YEAR" and "topcoded" in (e["notes"] or "").lower():
+                # Census's note says "topcoded"; for a birth year the code is at the bottom: the earliest year
+                # stands for that year or earlier (in the data, about three times as many as the next year).
+                rec["valid_range"]["bottom_coded"] = True
+                fields["valid_range"]["note"] += (" Census's note says \"topcoded\": the earliest year stands for "
+                                                  "that year or earlier. In the data, the earliest year has about "
+                                                  "three times as many respondents as the next (checked in week01, week40 and cycle09, "
+                                                  "2026-11-29).")
         elif ranges and valid:
             rec["valid_range"] = {"min": min(valid), "max": max(valid)}
             fields["valid_range"] = {**pub, "note": f"The dictionary's Range, {e['range']} ({ranges[0][1]})."}
@@ -132,17 +166,39 @@ def build_puf(release, wave, source, book, cfg, report, columns):
                                else "float" if facts["kind"] == "weight" else "integer")
         kind = cfg["kinds"][facts["kind"]]
         rec["variable_type"] = kind["variable_type"]
-        fields["variable_type"] = {**hand, "note": f"By kind ({facts['kind']}) in build/slice.yaml."}
+        fields["variable_type"] = {**hand, "note": f"Chosen when the variables were selected: "
+                                                  f"{KIND_WORDS[facts['kind']]}."}
         if kind.get("measure"):
             rec["measure"] = kind["measure"]
             fields["measure"] = dict(fields["variable_type"])
         rec["availability"] = [{"wave": wave}]
-        fields["availability"] = {"origin": "publisher", "source": source,
-                                  "note": "Each cycle is one release; the variable is in its dictionary."}
+        fields["availability"] = {"origin": "data_file", "source": source,
+                                  "note": "n counts the respondents whose value isn't a missing-value code."}
         rec["source_location"] = {"source": source, "upstream_id": name}
         rec["provenance"] = {"record": pub, "fields": fields}
         records.append(rec)
     return records
+
+
+def count_answers(release, records):
+    """availability n: the respondents whose value isn't blank or a missing-value code, from Census's file."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from build_data import read
+    names = [r["name"] for r in records]
+    got = read(release, "puf", names)
+    if got is None:
+        return
+    frame = got[0]
+    import pandas as pd
+    for r in records:
+        if r["name"] not in frame:
+            continue
+        missing = {v["code"] for v in r.get("values", []) if v["kind"] == "missing"}
+        col = frame[r["name"]]
+        num = pd.to_numeric(col, errors="coerce")
+        bad = col.isna() | num.isin([c for c in missing if not isinstance(c, str)])
+        r["availability"][0]["n"] = int((~bad).sum())
+    del frame
 
 
 def build_repwgt(release, wave, source, book, cfg, puf_names):
@@ -208,7 +264,11 @@ def links_between(old, new, recs_old, recs_new, cfg, sources):
         else:
             origin = {"origin": "rule", "rule": rule, "rule_version": version, "source": s["provenance"]["record"]["source"]}
         out.append({**link, "relations": relations, "origin": origin,
-                    "note": "The same name in consecutive cycles; their dictionaries compared."
+                    "note": "Census keeps a variable's name from one week or cycle to the next but publishes no "
+                            "crosswalk, so the rule links the variables with the same name in consecutive files and "
+                            "compares their dictionary entries (question, codes and their labels, range, label); "
+                            "every difference found is listed as a change, and Census's user notes are quoted where "
+                            "they state one."
                             + (" Changed: " + "; ".join(notes) + "." if notes else "")})
     return out, report
 
@@ -231,6 +291,7 @@ def main():
         puf = build_puf(release, wave, src["id"], book, cfg, report, columns)
         if absent := [x["name"] for x in puf if x["name"] not in columns]:
             report.append(f"- {release}: in the dictionary but not in the data: {', '.join(absent)}")
+        count_answers(release, [x for x in puf if x["name"] in columns])
         rep = build_repwgt(release, wave, src["id"], book, cfg, {x["name"] for x in puf})
         jsonl(META / "releases" / release / "puf" / "variables.jsonl", puf)
         jsonl(META / "releases" / release / "repwgt" / "variables.jsonl", rep)

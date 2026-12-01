@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.9",
- "inputs_sha256": "673c3b905a8a447527fcdd7995a9c1ae3ab5a08472b9b28bbc2cb47de89f1719",
- "generator_sha256": "66a2234668c0ed9c3571650d832d9a37d624782b219ce67d24fcb7c8c2df62b0",
+ "pdt_version": "0.2.15",
+ "inputs_sha256": "511f0a32dd6d7ff66adb9531eb8aa070acf3c1ad5b750e4e5e81ac69c291cb6f",
+ "generator_sha256": "ef7c7df8b70c95d45792d6ad99e229093f75c627052a969f8c0c18056666a868",
  "dataset": "pulse",
  "max_tokens": 20000,
  "shards": [
@@ -347,7 +347,7 @@
      "path": "shards/table/repwgt.jsonl",
      "form": "jsonl",
      "variables": 3,
-     "tokens": 1376
+     "tokens": 1377
     },
     {
      "path": "shards/table/repwgt.txt",
@@ -363,7 +363,14 @@
   {
    "path": "variables.txt",
    "variables": 91,
-   "tokens": 4671
+   "tokens": 4672
   }
+ ],
+ "using": [
+  "USING.md",
+  ".github/ISSUE_TEMPLATE/config.yml",
+  ".github/ISSUE_TEMPLATE/data-problem.yml",
+  ".github/ISSUE_TEMPLATE/link-problem.yml",
+  ".github/ISSUE_TEMPLATE/request.yml"
  ]
 }

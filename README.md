@@ -18,6 +18,8 @@ Census states no terms of use for the Household Pulse Survey files. Its Open Gov
 
 ## How to get the data
 
+Start with [`USING.md`](USING.md): install the shared library and `load` variables by name, every release stacked, with a report of where each column came from.
+
 The files are listed in [`sources.yaml`](sources.yaml), with where to get each and its checksum: every cycle's CSV zip (about 5 GB in all), each phase's user notes, and two Source and Accuracy Statements. All come from www2.census.gov:
 
 ```bash

@@ -75,6 +75,7 @@ dimensions:
       cycle06, cycle07, cycle08, cycle09]
 releases:
 - id: week01
+  kind: wave
   label: Household Pulse Survey, Phase 1, Week 1 public use file
   status: current
   sources: [hps-week01, hps-user-notes-phase1]
@@ -95,6 +96,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week02
+  kind: wave
   label: Household Pulse Survey, Phase 1, Week 2 public use file
   status: current
   sources: [hps-week02, hps-user-notes-phase1]
@@ -115,6 +117,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week03
+  kind: wave
   label: Household Pulse Survey, Phase 1, Week 3 public use file
   status: current
   sources: [hps-week03, hps-user-notes-phase1]
@@ -135,6 +138,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week04
+  kind: wave
   label: Household Pulse Survey, Phase 1, Week 4 public use file
   status: current
   sources: [hps-week04, hps-user-notes-phase1]
@@ -155,6 +159,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week05
+  kind: wave
   label: Household Pulse Survey, Phase 1, Week 5 public use file
   status: current
   sources: [hps-week05, hps-user-notes-phase1]
@@ -175,6 +180,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week06
+  kind: wave
   label: Household Pulse Survey, Phase 1, Week 6 public use file
   status: current
   sources: [hps-week06, hps-user-notes-phase1]
@@ -195,6 +201,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week07
+  kind: wave
   label: Household Pulse Survey, Phase 1, Week 7 public use file
   status: current
   sources: [hps-week07, hps-user-notes-phase1]
@@ -215,6 +222,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week08
+  kind: wave
   label: Household Pulse Survey, Phase 1, Week 8 public use file
   status: current
   sources: [hps-week08, hps-user-notes-phase1]
@@ -235,6 +243,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week09
+  kind: wave
   label: Household Pulse Survey, Phase 1, Week 9 public use file
   status: current
   sources: [hps-week09, hps-user-notes-phase1]
@@ -255,6 +264,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week10
+  kind: wave
   label: Household Pulse Survey, Phase 1, Week 10 public use file
   status: current
   sources: [hps-week10, hps-user-notes-phase1]
@@ -275,6 +285,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week11
+  kind: wave
   label: Household Pulse Survey, Phase 1, Week 11 public use file
   status: current
   sources: [hps-week11, hps-user-notes-phase1]
@@ -295,6 +306,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week12
+  kind: wave
   label: Household Pulse Survey, Phase 1, Week 12 public use file
   status: current
   sources: [hps-week12, hps-user-notes-phase1]
@@ -315,6 +327,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week13
+  kind: wave
   label: Household Pulse Survey, Phase 2, Week 13 public use file
   status: current
   sources: [hps-week13, hps-user-notes-phase2]
@@ -335,6 +348,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week14
+  kind: wave
   label: Household Pulse Survey, Phase 2, Week 14 public use file
   status: current
   sources: [hps-week14, hps-user-notes-phase2]
@@ -355,6 +369,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week15
+  kind: wave
   label: Household Pulse Survey, Phase 2, Week 15 public use file
   status: current
   sources: [hps-week15, hps-user-notes-phase2]
@@ -375,6 +390,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week16
+  kind: wave
   label: Household Pulse Survey, Phase 2, Week 16 public use file
   status: current
   sources: [hps-week16, hps-user-notes-phase2]
@@ -395,6 +411,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week17
+  kind: wave
   label: Household Pulse Survey, Phase 2, Week 17 public use file
   status: current
   sources: [hps-week17, hps-user-notes-phase2]
@@ -415,6 +432,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week18
+  kind: wave
   label: Household Pulse Survey, Phase 3, Week 18 public use file
   status: current
   sources: [hps-week18, hps-user-notes-phase3]
@@ -435,6 +453,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week19
+  kind: wave
   label: Household Pulse Survey, Phase 3, Week 19 public use file
   status: current
   sources: [hps-week19, hps-user-notes-phase3]
@@ -455,6 +474,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week20
+  kind: wave
   label: Household Pulse Survey, Phase 3, Week 20 public use file
   status: current
   sources: [hps-week20, hps-user-notes-phase3]
@@ -475,6 +495,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week21
+  kind: wave
   label: Household Pulse Survey, Phase 3, Week 21 public use file
   status: current
   sources: [hps-week21, hps-user-notes-phase3]
@@ -495,6 +516,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week22
+  kind: wave
   label: Household Pulse Survey, Phase 3, Week 22 public use file
   status: current
   sources: [hps-week22, hps-user-notes-phase3]
@@ -515,6 +537,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week23
+  kind: wave
   label: Household Pulse Survey, Phase 3, Week 23 public use file
   status: current
   sources: [hps-week23, hps-user-notes-phase3]
@@ -535,6 +558,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week24
+  kind: wave
   label: Household Pulse Survey, Phase 3, Week 24 public use file
   status: current
   sources: [hps-week24, hps-user-notes-phase3]
@@ -555,6 +579,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week25
+  kind: wave
   label: Household Pulse Survey, Phase 3, Week 25 public use file
   status: current
   sources: [hps-week25, hps-user-notes-phase3]
@@ -575,6 +600,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week26
+  kind: wave
   label: Household Pulse Survey, Phase 3, Week 26 public use file
   status: current
   sources: [hps-week26, hps-user-notes-phase3]
@@ -595,6 +621,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week27
+  kind: wave
   label: Household Pulse Survey, Phase 3, Week 27 public use file
   status: current
   sources: [hps-week27, hps-user-notes-phase3]
@@ -615,6 +642,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week28
+  kind: wave
   label: Household Pulse Survey, Phase 3.1, Week 28 public use file
   status: current
   sources: [hps-week28, hps-user-notes-phase3-1]
@@ -635,6 +663,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week29
+  kind: wave
   label: Household Pulse Survey, Phase 3.1, Week 29 public use file
   status: current
   sources: [hps-week29, hps-user-notes-phase3-1]
@@ -655,6 +684,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week30
+  kind: wave
   label: Household Pulse Survey, Phase 3.1, Week 30 public use file
   status: current
   sources: [hps-week30, hps-user-notes-phase3-1]
@@ -675,6 +705,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week31
+  kind: wave
   label: Household Pulse Survey, Phase 3.1, Week 31 public use file
   status: current
   sources: [hps-week31, hps-user-notes-phase3-1]
@@ -695,6 +726,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week32
+  kind: wave
   label: Household Pulse Survey, Phase 3.1, Week 32 public use file
   status: current
   sources: [hps-week32, hps-user-notes-phase3-1]
@@ -715,6 +747,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week33
+  kind: wave
   label: Household Pulse Survey, Phase 3.1, Week 33 public use file
   status: current
   sources: [hps-week33, hps-user-notes-phase3-1]
@@ -735,6 +768,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week34
+  kind: wave
   label: Household Pulse Survey, Phase 3.2, Week 34 public use file
   status: current
   sources: [hps-week34, hps-user-notes-phase3-2]
@@ -755,6 +789,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week35
+  kind: wave
   label: Household Pulse Survey, Phase 3.2, Week 35 public use file
   status: current
   sources: [hps-week35, hps-user-notes-phase3-2]
@@ -775,6 +810,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week36
+  kind: wave
   label: Household Pulse Survey, Phase 3.2, Week 36 public use file
   status: current
   sources: [hps-week36, hps-user-notes-phase3-2]
@@ -795,6 +831,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week37
+  kind: wave
   label: Household Pulse Survey, Phase 3.2, Week 37 public use file
   status: current
   sources: [hps-week37, hps-user-notes-phase3-2]
@@ -815,6 +852,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week38
+  kind: wave
   label: Household Pulse Survey, Phase 3.2, Week 38 public use file
   status: current
   sources: [hps-week38, hps-user-notes-phase3-2]
@@ -835,6 +873,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week39
+  kind: wave
   label: Household Pulse Survey, Phase 3.2, Week 39 public use file
   status: current
   sources: [hps-week39, hps-user-notes-phase3-2]
@@ -855,6 +894,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week40
+  kind: wave
   label: Household Pulse Survey, Phase 3.3, Week 40 public use file
   status: current
   sources: [hps-week40, hps-user-notes-phase3-3]
@@ -875,6 +915,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week41
+  kind: wave
   label: Household Pulse Survey, Phase 3.3, Week 41 public use file
   status: current
   sources: [hps-week41, hps-user-notes-phase3-3]
@@ -895,6 +936,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week42
+  kind: wave
   label: Household Pulse Survey, Phase 3.3, Week 42 public use file
   status: current
   sources: [hps-week42, hps-user-notes-phase3-3]
@@ -915,6 +957,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week43
+  kind: wave
   label: Household Pulse Survey, Phase 3.4, Week 43 public use file
   status: current
   sources: [hps-week43, hps-user-notes-phase3-4]
@@ -935,6 +978,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week44
+  kind: wave
   label: Household Pulse Survey, Phase 3.4, Week 44 public use file
   status: current
   sources: [hps-week44, hps-user-notes-phase3-4]
@@ -955,6 +999,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week45
+  kind: wave
   label: Household Pulse Survey, Phase 3.4, Week 45 public use file
   status: current
   sources: [hps-week45, hps-user-notes-phase3-4]
@@ -975,6 +1020,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week46
+  kind: wave
   label: Household Pulse Survey, Phase 3.5, Week 46 public use file
   status: current
   sources: [hps-week46, hps-user-notes-phase3-5]
@@ -995,6 +1041,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week47
+  kind: wave
   label: Household Pulse Survey, Phase 3.5, Week 47 public use file
   status: current
   sources: [hps-week47, hps-user-notes-phase3-5]
@@ -1015,6 +1062,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week48
+  kind: wave
   label: Household Pulse Survey, Phase 3.5, Week 48 public use file
   status: current
   sources: [hps-week48, hps-user-notes-phase3-5]
@@ -1035,6 +1083,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week49
+  kind: wave
   label: Household Pulse Survey, Phase 3.6, Week 49 public use file
   status: current
   sources: [hps-week49, hps-user-notes-phase3-6]
@@ -1055,6 +1104,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week50
+  kind: wave
   label: Household Pulse Survey, Phase 3.6, Week 50 public use file
   status: current
   sources: [hps-week50, hps-user-notes-phase3-6]
@@ -1075,6 +1125,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week51
+  kind: wave
   label: Household Pulse Survey, Phase 3.6, Week 51 public use file
   status: current
   sources: [hps-week51, hps-user-notes-phase3-6]
@@ -1095,6 +1146,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week52
+  kind: wave
   label: Household Pulse Survey, Phase 3.7, Week 52 public use file
   status: current
   sources: [hps-week52, hps-user-notes-phase3-7]
@@ -1115,6 +1167,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week53
+  kind: wave
   label: Household Pulse Survey, Phase 3.7, Week 53 public use file
   status: current
   sources: [hps-week53, hps-user-notes-phase3-7]
@@ -1135,6 +1188,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week54
+  kind: wave
   label: Household Pulse Survey, Phase 3.7, Week 54 public use file
   status: current
   sources: [hps-week54, hps-user-notes-phase3-7]
@@ -1155,6 +1209,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week55
+  kind: wave
   label: Household Pulse Survey, Phase 3.8, Week 55 public use file
   status: current
   sources: [hps-week55, hps-user-notes-phase3-8]
@@ -1175,6 +1230,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week56
+  kind: wave
   label: Household Pulse Survey, Phase 3.8, Week 56 public use file
   status: current
   sources: [hps-week56, hps-user-notes-phase3-8]
@@ -1195,6 +1251,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week57
+  kind: wave
   label: Household Pulse Survey, Phase 3.8, Week 57 public use file
   status: current
   sources: [hps-week57, hps-user-notes-phase3-8]
@@ -1215,6 +1272,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week58
+  kind: wave
   label: Household Pulse Survey, Phase 3.9, Week 58 public use file
   status: current
   sources: [hps-week58, hps-user-notes-phase3-9]
@@ -1235,6 +1293,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week59
+  kind: wave
   label: Household Pulse Survey, Phase 3.9, Week 59 public use file
   status: current
   sources: [hps-week59, hps-user-notes-phase3-9]
@@ -1255,6 +1314,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week60
+  kind: wave
   label: Household Pulse Survey, Phase 3.9, Week 60 public use file
   status: current
   sources: [hps-week60, hps-user-notes-phase3-9]
@@ -1275,6 +1335,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week61
+  kind: wave
   label: Household Pulse Survey, Phase 3.10, Week 61 public use file
   status: current
   sources: [hps-week61, hps-user-notes-phase3-10]
@@ -1295,6 +1356,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week62
+  kind: wave
   label: Household Pulse Survey, Phase 3.10, Week 62 public use file
   status: current
   sources: [hps-week62, hps-user-notes-phase3-10]
@@ -1315,6 +1377,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: week63
+  kind: wave
   label: Household Pulse Survey, Phase 3.10, Week 63 public use file
   status: current
   sources: [hps-week63, hps-user-notes-phase3-10]
@@ -1335,6 +1398,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: cycle01
+  kind: wave
   label: Household Pulse Survey, Phase 4.0, Cycle 01 public use file
   status: current
   sources: [hps-cycle01, hps-user-notes-phase4-0]
@@ -1355,6 +1419,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: cycle02
+  kind: wave
   label: Household Pulse Survey, Phase 4.0, Cycle 02 public use file
   status: current
   sources: [hps-cycle02, hps-user-notes-phase4-0]
@@ -1375,6 +1440,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: cycle03
+  kind: wave
   label: Household Pulse Survey, Phase 4.0, Cycle 03 public use file
   status: current
   sources: [hps-cycle03, hps-user-notes-phase4-0]
@@ -1395,6 +1461,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: cycle04
+  kind: wave
   label: Household Pulse Survey, Phase 4.1, Cycle 04 public use file
   status: current
   sources: [hps-cycle04, hps-user-notes-phase4-1]
@@ -1415,6 +1482,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: cycle05
+  kind: wave
   label: Household Pulse Survey, Phase 4.1, Cycle 05 public use file
   status: current
   sources: [hps-cycle05, hps-user-notes-phase4-1]
@@ -1435,6 +1503,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: cycle06
+  kind: wave
   label: Household Pulse Survey, Phase 4.1, Cycle 06 public use file
   status: current
   sources: [hps-cycle06, hps-user-notes-phase4-1]
@@ -1455,6 +1524,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: cycle07
+  kind: wave
   label: Household Pulse Survey, Phase 4.1, Cycle 07 public use file
   status: current
   sources: [hps-cycle07, hps-user-notes-phase4-1]
@@ -1475,6 +1545,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: cycle08
+  kind: wave
   label: Household Pulse Survey, Phase 4.2, Cycle 08 public use file
   status: current
   sources: [hps-cycle08, hps-user-notes-phase4-2]
@@ -1495,6 +1566,7 @@ releases:
     description: One row per respondent, with the 80 replicate weights for PWEIGHT; the same respondents as the
       respondents file.
 - id: cycle09
+  kind: wave
   label: Household Pulse Survey, Phase 4.2, Cycle 09 public use file
   status: current
   sources: [hps-cycle09, hps-user-notes-phase4-2]

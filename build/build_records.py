@@ -14,7 +14,8 @@ Where each field comes from (STANDARD.md §3):
 - which codes are valid: the dictionary's Range ("1:4"). Codes the Values list outside the
   Range (-99, -88) are missing; their types are by rule hps_missing_types, from the label.
   A Range that spans values rather than codes (a birth year, "1:40" people) is a valid_range.
-- measure, variable_type: build/slice.yaml (hand), by kind.
+- measure, variable_type, role: build/slice.yaml (hand), by kind; a dictionary entry whose question
+  number says "Recode of" is a recode.
 - the replicate weights PWEIGHT1-80 have no records: dataset.yaml's design.replicates names
   them, and the data files carry them as plain columns (PublicDataToolkit Task 55 follow-up).
   The repwgt table's records are its key, SCRAM, and WEEK or CYCLE where the cycle has them.
@@ -93,6 +94,7 @@ def build_puf(release, wave, source, book, cfg, report, columns):
             records.append({"dataset": DATASET, "release": release, "table": "puf", "name": name,
                             "storage_type": "integer", "variable_type": kind["variable_type"],
                             **({"measure": kind["measure"]} if kind.get("measure") else {}),
+                            "role": kind["role"],
                             "availability": [{"wave": wave}],
                             "provenance": {"record": {"origin": "data_file", "source": source,
                                                       "note": "A column of the PUF that the cycle's data dictionary "
@@ -161,8 +163,10 @@ def build_puf(release, wave, source, book, cfg, report, columns):
         rec["variable_type"] = kind["variable_type"]
         fields["variable_type"] = {**hand, "note": f"Chosen when the variables were selected: "
                                                   f"{KIND_WORDS[facts['kind']]}."}
+        rec["role"] = kind["role"]
         if (e["qnum"] or "").lower().startswith("recode of"):
             rec["variable_type"] = "recode"
+            rec["role"] = "recode"
             fields["variable_type"] = {**pub, "note": f"The dictionary's question number: \"{e['qnum']}\"."}
         if kind.get("measure"):
             rec["measure"] = kind["measure"]
@@ -226,6 +230,7 @@ def build_repwgt(release, wave, source, book, cfg, puf_names):
                     **({"label": e["description"]} if e.get("description") else {}),
                     "storage_type": "string" if name == "SCRAM" else "integer",
                     "variable_type": "administrative", "measure": "identifier",
+                    "role": cfg["kinds"]["id" if name == "SCRAM" else "wave"]["role"],
                     "availability": [{"wave": wave}],
                     "provenance": {"record": {"origin": "publisher", "source": source},
                                    "fields": {"variable_type": hand, "measure": hand}}})

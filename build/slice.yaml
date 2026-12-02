@@ -36,13 +36,16 @@ repwgt: {prefix: PWEIGHT, n: 80}
 
 # measure and variable_type by kind (STANDARD.md §4.1).
 kinds:
-  id:          {variable_type: administrative, measure: identifier}
-  wave:        {variable_type: administrative, measure: identifier}
-  geo:         {variable_type: administrative, measure: categorical}
-  weight:      {variable_type: weight, measure: weight}
-  replicate:   {variable_type: weight, measure: weight}
-  demographic: {variable_type: response}
-  item:        {variable_type: response, measure: ordinal}
+# role (added 2026-12-02, Task 82): SCRAM identifies the respondent; WEEK and CYCLE say which week or cycle
+# the file is, Census's bookkeeping, constant within a release; the state is attached from the address, not
+# asked. A dictionary entry whose question number says "Recode of" is a recode whatever its kind.
+  id:          {variable_type: administrative, measure: identifier, role: identifier}
+  wave:        {variable_type: administrative, measure: identifier, role: administrative}
+  geo:         {variable_type: administrative, measure: categorical, role: administrative}
+  weight:      {variable_type: weight, measure: weight, role: weight}
+  replicate:   {variable_type: weight, measure: weight, role: design}
+  demographic: {variable_type: response, role: answer}
+  item:        {variable_type: response, measure: ordinal, role: answer}
 
 # Changes between phases that Census's user notes state, as links' origin (source id,
 # location, quote). Keyed by the first cycle of the new phase and the variables.

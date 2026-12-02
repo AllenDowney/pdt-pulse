@@ -83,6 +83,10 @@ def strip_note():
             "note": "The dictionary's text with Excel's escaped carriage returns (_x000D_) and line breaks removed."}
 
 
+# The roles were chosen by kind in Task 82 (slice.yaml's kinds), later than the rest of the slice.
+ROLE_HAND = {"origin": "hand", "author": "Claude (PublicDataToolkit Task 82)", "date": "2026-12-02"}
+
+
 def build_puf(release, wave, source, book, cfg, report, columns):
     hand = {"origin": "hand", "author": cfg["author"], "date": cfg["date"]}
     records = []
@@ -99,7 +103,8 @@ def build_puf(release, wave, source, book, cfg, report, columns):
                             "provenance": {"record": {"origin": "data_file", "source": source,
                                                       "note": "A column of the PUF that the cycle's data dictionary "
                                                               "doesn't list."},
-                                           "fields": {"variable_type": {**hand, "note": f"By kind ({facts['kind']})."}}}})
+                                           "fields": {"variable_type": {**hand, "note": f"By kind ({facts['kind']})."},
+                                                      "role": {**ROLE_HAND, "note": f"By kind ({facts['kind']})."}}}})
             report.append(f"- {release}: `{name}` is in the data but not in the dictionary")
             continue
         if not e:
@@ -164,10 +169,12 @@ def build_puf(release, wave, source, book, cfg, report, columns):
         fields["variable_type"] = {**hand, "note": f"Chosen when the variables were selected: "
                                                   f"{KIND_WORDS[facts['kind']]}."}
         rec["role"] = kind["role"]
+        fields["role"] = {**ROLE_HAND, "note": f"By kind: {KIND_WORDS[facts['kind']]}."}
         if (e["qnum"] or "").lower().startswith("recode of"):
             rec["variable_type"] = "recode"
             rec["role"] = "recode"
             fields["variable_type"] = {**pub, "note": f"The dictionary's question number: \"{e['qnum']}\"."}
+            fields["role"] = dict(fields["variable_type"])
         if kind.get("measure"):
             rec["measure"] = kind["measure"]
             fields["measure"] = dict(fields["variable_type"])
@@ -233,7 +240,9 @@ def build_repwgt(release, wave, source, book, cfg, puf_names):
                     "role": cfg["kinds"]["id" if name == "SCRAM" else "wave"]["role"],
                     "availability": [{"wave": wave}],
                     "provenance": {"record": {"origin": "publisher", "source": source},
-                                   "fields": {"variable_type": hand, "measure": hand}}})
+                                   "fields": {"variable_type": hand, "measure": hand,
+                                              "role": {**ROLE_HAND, "note": "By kind: "
+                                                       + KIND_WORDS["id" if name == "SCRAM" else "wave"] + "."}}}})
     return out
 
 

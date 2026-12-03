@@ -40,6 +40,15 @@ terms:
   basis: The public use files and their documentation are works of the US government, which copyright doesn't protect
     (17 U.S.C. 105), and Census publishes its data as open data, "freely available for use and re-use by the public",
     so the data, the documentation and pdt-pulse's records of them may be shared, citing Census as the source.
+# Census's own rule, closely paraphrased; this is the only Source and Accuracy Statement in sources.yaml that states it.
+pooling:
+  text: >
+    To pool two or more weeks into one estimate for a longer period, divide each week's unit-level weights,
+    the final weight and each of the 80 replicate weights, by the number of weeks combined. Then form the
+    pooled estimate and the 80 replicate pooled estimates, and compute the pooled variance with the replicate
+    formula: 4/80 times the sum of the squared differences between the replicate estimates and the estimate.
+  source: hps-sa-cycle09
+  location: "Creating Replicate Estimates, pp. 14-15"
 design:
   weights:
   - PWEIGHT

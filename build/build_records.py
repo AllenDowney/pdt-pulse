@@ -19,6 +19,9 @@ Where each field comes from (STANDARD.md §3):
 - the replicate weights PWEIGHT1-80 have no records: dataset.yaml's design.replicates names
   them, and the data files carry them as plain columns (PublicDataToolkit Task 55 follow-up).
   The repwgt table's records are its key, SCRAM, and WEEK or CYCLE where the cycle has them.
+- imputed: rule hps_allocation_flag, where the cycle's dictionary has an allocation flag for the variable
+  (AEDUC, "Educational attainment allocation flag", values "1) Imputed 2) Not imputed", for EEDUC). The flags
+  themselves aren't in the slice.
 - links between consecutive cycles: rule hps_same_name_same_dictionary (0.2: `range_changed` when
   only the valid range moves), or Census's user notes where they state a change (slice.yaml
   `documented_changes`), with the quote as `evidence`.
@@ -43,10 +46,30 @@ import hps  # noqa: E402
 META = ROOT / "metadata"
 DATASET = "pulse"
 RULES = {"strip": ("hps_strip_x000d", "0.1"), "missing": ("hps_missing_types", "0.1"),
-         "links": ("hps_same_name", "0.3"), "universe": ("hps_universe_plain", "0.1")}
+         "links": ("hps_same_name", "0.3"), "universe": ("hps_universe_plain", "0.1"),
+         "imputed": ("hps_allocation_flag", "0.1")}
 KIND_WORDS = {"id": "the respondent's identifier", "wave": "the week or cycle number",
               "geo": "a geographic code Census assigned", "weight": "a survey weight",
               "demographic": "an answer to a demographic question", "item": "an answer to a question"}
+
+
+def mark_imputed(records, book, source):
+    """Rule hps_allocation_flag: `imputed: true` on a variable the cycle's dictionary gives an allocation flag.
+    A flag is named A plus the variable's name without its first letter (AEDUC for EEDUC, ARACE for RRACE)."""
+    rule, version = RULES["imputed"]
+    flags = {n[1:]: (n, e) for n, e in book.items()
+             if n.startswith("A") and (e.get("description") or "").lower().endswith("allocation flag")}
+    for rec in records:
+        hit = flags.get(rec["name"][1:])
+        if not hit:
+            continue
+        flag, e = hit
+        rec["imputed"] = True
+        rec["provenance"]["fields"]["imputed"] = {
+            "origin": "rule", "rule": rule, "rule_version": version, "source": source,
+            "location": f"{e['file']}, row {e['row']}",
+            "note": f"The dictionary's {flag}, \"{e['description']}\", has the values Imputed and Not imputed"
+                    + (f"; its note: \"{e['notes'].rstrip('. ')}\"" if e.get("notes") else "") + "."}
 
 
 def plain_universe(text):
@@ -342,6 +365,7 @@ def main():
         columns = hps.column_types(path, hps.zip_members(path)["puf"])
         wave = release
         puf = build_puf(release, wave, src["id"], book, cfg, report, columns)
+        mark_imputed(puf, book, src["id"])
         if absent := [x["name"] for x in puf if x["name"] not in columns]:
             report.append(f"- {release}: in the dictionary but not in the data: {', '.join(absent)}")
         count_answers(release, [x for x in puf if x["name"] in columns])

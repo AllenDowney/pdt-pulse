@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.4.2",
- "inputs_sha256": "7ddc5cd8a5a74144a7c312d30571e37cd6b9844c29b8cf7fdd67e857dcbdbc15",
- "generator_sha256": "cc3e2a5bd255a7a81368f454d6ccdd247fbe61ac41fb959dfa1423774bb91512",
+ "pdt_version": "0.5.0",
+ "inputs_sha256": "f643bed3fcad415f1c00f9e37c13af39fceca414b376ee61120b9313f6992d36",
+ "generator_sha256": "276a2da125e2647666ed14e612f61b59be0d6f81dacd0925714bc994e39c11ca",
  "dataset": "pulse",
  "max_tokens": 20000,
  "shards": [
